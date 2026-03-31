@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Brand palette ── */
+  --color-white: #FFFFFF;
+  --color-offwhite: #FAFAFA;
+  --color-primary: #0A0A0A;
+  --color-secondary: #525252;
+  --color-accent: #C8102E;
+  --color-navy: #1A1A2E;
+  --color-border: #E5E5E5;
+
+  /* ── Blue premium (new secondary accent) ── */
+  --color-blue-premium: #1E3A5F;
+  --color-blue-light:   #2D5F8A;
+  --color-blue-accent:  #4A90D9;
+
+  /* ── Fonts ── */
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-body: var(--font-inter), var(--font-geist-sans), sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0A0A0A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Text selection ──────────────────────────────────────── */
+::selection {
+  background: #1E3A5F;
+  color: #ffffff;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E5E5;
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1E3A5F;
+}
+
+/* ─── Custom Cursor ───────────────────────────────────────── */
+* {
+  cursor: none !important;
+}
+
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #1E3A5F;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition:
+    width  0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease;
+  will-change: transform;
+}
+
+#custom-cursor.cursor-large {
+  width: 40px;
+  height: 40px;
+  background: rgba(30, 58, 95, 0.10);
+  border: 1.5px solid #1E3A5F;
+}
+
+/* ─── Global transition utility ──────────────────────────── */
+.transition-premium {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
